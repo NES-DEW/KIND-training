@@ -1,11 +1,10 @@
 ---
 title: "R in PowerQuery"
-date: 2026-07-30
+date: 2026-11-17
 execute: 
   echo: true
   eval: false
 categories: [Power BI, PowerQuery, R, intermediate]
-draft: true
 params:
   id: KP32
   sl_date: 2026-07-30
@@ -39,7 +38,7 @@ The infrastructure for this session is unusually complicated, so please don't be
 ## Setup
 
 - create a new web query in PowerQuery
-- load the [penguins dataset](https://quarto.org/docs/computations/palmer-penguins.csv) from the web (`https://quarto.org/docs/computations/palmer-penguins.csv`) - anonymous access is fine if you get a content warning, and you might also need to ignore privacy checks for this file too
+- load the [penguins dataset](https://quarto.org/docs/computations/palmer-penguins.csv) from the web (`https://quarto.org/docs/computations/palmer-penguins.csv`) - anonymous access is fine if you get a content warning, and you might also need to ignore privacy checks for this file too ![](images/clipboard-906481124.png)
 - you might also rename that query to `penguins` to save typing later on in the session
 
 ## Overview
@@ -131,14 +130,24 @@ df <- dataset |>
     count(`species`) # with backticks, not quotes
 ```
 
+## A better approach for more complex scripts
+
+If you open your PQM in the advanced editor, there's a neater way to edit R code. I've tidied up my example to show where the R code 'lives'. If you're working with an R script, you can substitute that `df <- dataset` expression with the whole contents of your script:
+
+## ![](images/clipboard-54930311.png) 
+
+Effectively, your R script now becomes a discrete chunk in your PQM source code - especially because PQM is generally indifferent to white space:
+
+![](images/clipboard-4153223781.png)
+
 ## Limitations
 
-+ no external editor support
-+ tibbles/data.frames only, no vectors/lists etc
-+ perfidious re: bringing in data directly from R
-+ limitations around custom, proprietary, or unusual, packages in Power BI
-+ no support for merging multiple queries in R: one object in!
-+ local scope, so no defining R functions to use in lots of queries
+- no external editor support
+- tibbles/data.frames only, no vectors/lists etc
+- perfidious re: bringing in data directly from R
+- limitations around custom, proprietary, or unusual, packages in Power BI
+- no support for merging multiple queries in R: one object in!
+- local scope, so no defining R functions to use in lots of queries
 
 ## Ideas
 
@@ -176,4 +185,3 @@ df1 <- tryCatch(
   }
 )
 ```
-
