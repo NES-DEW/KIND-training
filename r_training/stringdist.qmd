@@ -1,6 +1,6 @@
 ---
 title: Stringdist
-date: 2024-09-23
+date: 2026-12-17
 execute: 
   echo: true
   eval: true
@@ -9,9 +9,9 @@ categories: [R, intermediate, NLP]
 editor_options:
   chunk_output_type: console
 params:
-  sl_date: 2024-09-23
+  sl_date: 2026-12-17
   fn: "Stringdist"
-  # id: KP02
+  id: KP66
 ---
 
 ```{r}
@@ -26,12 +26,38 @@ source(here::here("R/feed_block.R"))
 #feed_block("stringdist")
 ```
 
+## Acknowledgement
+
+This session started with a KIND community meetup about fuzzy text matching led by Julian Augley (NHS Lothian), so many of the examples are based on his work. 
 
 ## Introduction
-This is an introduction to [stringdist](https://cran.r-project.org/web/packages/stringdist/stringdist.pdf) which is designed to allow fuzzy matching of text. Install and attach in the standard way:
+This session is an introduction to [stringdist](https://cran.r-project.org/web/packages/stringdist/stringdist.pdf), which contains several functions that are useful when you want to perform fuzzy matching of text in R. That's very useful, because most text-tools in R (built-in or otherwise) are intended to support either exact matching or matching with a regular expression:
+
 
 ```{r}
-# install.packages("stringdist") # likely needs compiling
+words <- c("think", "thing", "string", "oxpecker")
+
+words == "thing"
+words[words == "thing"]
+
+stringr::str_detect(words, "oxpecker")
+stringr::str_which(words, "thi.+")
+```
+
+That introduction is by way of warning too - you definitely want some prior experience working with text in R, and ideally have a decent understanding of what's on offer in stringr, before tackling this session.
+
+stringdist is different from the normal exact/regex matching in that it allows you to find similar strings, and gives you multiple routes for specifying similarity.
+
+```{r}
+words[stringdist::amatch(words, "thing", maxDist = 1)] # find words within one letter of "thing"
+```
+
+## Getting started
+
+Install and attach stringdist in the standard way:
+
+```{r}
+# install.packages("stringdist") # likely needs compiling, so you might prefer pak::pak("stringdist")
 library(stringdist) 
 library(ggplot2) # for something fun later
 ```
