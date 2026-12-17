@@ -3987,7 +3987,7 @@
     "href": "excel/excel_graphs_intro.html#a-first-plot",
     "title": "Introduction to Excel Graphs",
     "section": "A first plot",
-    "text": "A first plot\nIn Excel, make sure you have the data open and editable, and then switch to the first_plot worksheet. That contains a tiny dataset summarising feedback for three teams:\n\n\nTeam\nPositive\nNegative\nNeutral\n\n\n\nOne\n33\n2\n6\n\n\nTwo\n21\n0\n7\n\n\nThree\n23\n2\n5\n\n\n\nThe very easiest way of inserting a new plot in Excel is to add a default plot. Let’s do that now:\n\n\n\n\n\n\nNoteTask!\n\n\n\n\n\n\nPut your cursor inside the first_plot table of data\nPress F11 (if you’re working on a laptop keyboard, you might also need to hold down the Fn key)\n\n\n\n\nThat should insert a new, default, plot for us in a new tab named Chart1:\n\nCongratulations! Update your CV, ask for a pay rise, you now know how to make a graph in Excel."
+    "text": "A first plot\nIn Excel, make sure you have the data open and editable, and then switch to the first_plot worksheet. That contains a tiny dataset summarising feedback for three teams:\n\n\nTeam\nPositive\nNegative\nNeutral\n\n\n\nOne\n33\n2\n6\n\n\nTwo\n21\n0\n7\n\n\nThree\n23\n2\n5\n\n\n\nThe very easiest way of inserting a new plot in Excel is to add a default plot. Let’s do that now:\n\n\n\n\n\n\nNoteTask!\n\n\n\n\n\n\nPut your cursor inside the first_plot table of data\nPress F11 (if you’re working on a laptop keyboard, you might also need to hold down the Fn key)\n\nAlt + F1 if you’re on the web\n\n\n\n\nThat should insert a new, default, plot for us in a new tab named Chart1:\n\nCongratulations! Update your CV, ask for a pay rise, you now know how to make a graph in Excel."
   },
   {
     "objectID": "excel/excel_graphs_intro.html#building-our-own-plot",
@@ -4625,6 +4625,97 @@
     "title": "Scope of the possible with PowerQuery",
     "section": "Weaknesses",
     "text": "Weaknesses\n\nharder to learn than Excel\nrequires some thought and set-up\npoor documentation\nbafflingly small user-base"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html",
+    "href": "bi_training/r_power_query.html",
+    "title": "R in PowerQuery",
+    "section": "",
+    "text": "This is an intermediate-level session (🌶🌶) introducing some ways of using R scripts in PowerQuery\nThe infrastructure for this session is unusually complicated, so please don’t be too disappointed if not everything we demonstrate in the session works for you. As a minimum, you’ll need the following to complete the session:\n\nPower BI Desktop\na working desktop R installation of some kind\nprior experience of doing simple work in PowerQuery (and ideally a bit of experience with PQM formulas)\nhappy writing simple R code"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#welcome",
+    "href": "bi_training/r_power_query.html#welcome",
+    "title": "R in PowerQuery",
+    "section": "",
+    "text": "This is an intermediate-level session (🌶🌶) introducing some ways of using R scripts in PowerQuery\nThe infrastructure for this session is unusually complicated, so please don’t be too disappointed if not everything we demonstrate in the session works for you. As a minimum, you’ll need the following to complete the session:\n\nPower BI Desktop\na working desktop R installation of some kind\nprior experience of doing simple work in PowerQuery (and ideally a bit of experience with PQM formulas)\nhappy writing simple R code"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#setup",
+    "href": "bi_training/r_power_query.html#setup",
+    "title": "R in PowerQuery",
+    "section": "Setup",
+    "text": "Setup\n\ncreate a new web query in PowerQuery\nload the penguins dataset from the web (https://quarto.org/docs/computations/palmer-penguins.csv) - anonymous access is fine if you get a content warning, and you might also need to ignore privacy checks for this file too \n\nyou might also rename that query to penguins to save typing later on in the session"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#overview",
+    "href": "bi_training/r_power_query.html#overview",
+    "title": "R in PowerQuery",
+    "section": "Overview",
+    "text": "Overview\nThere are two places where R scripts can be used in Power BI:\n\nin PowerQuery to help ETL\nin Power BI proper, to produce visuals (see related session)\n\nThere’s a common approach though, which is basically:\n\nPowerQuery sends data to R as a data frame named dataset\n\nYou write an R script directly in Power BI - or, in Power BI only, using an external IDE like Rstudio\nThat script runs using your local R installation\nPower BI takes whatever it returns and uses it"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#r-versions",
+    "href": "bi_training/r_power_query.html#r-versions",
+    "title": "R in PowerQuery",
+    "section": "R versions",
+    "text": "R versions\nYou may need to set your preferred R version (and IDE) using the main options menu:\n\n\nR versions dialogue\n\nI’d be very careful with this, especially if you have multiple versions, because your version will likely determine which libraries you have available in R here, so proceed with caution. But probably the latest version would be most likely to work properly?"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#a-first-script",
+    "href": "bi_training/r_power_query.html#a-first-script",
+    "title": "R in PowerQuery",
+    "section": "A first script",
+    "text": "A first script\n\nin your penguins query, select Run R script in the Transform menu\nyou’ll see the dialogue giving you your dataset object\ntry a simple re-assignment df &lt;- dataset\n\nthat, unusually, will create two steps: one where the R script runs, and a second where the df object is returned to PowerQuery\n\n\n\nTwo steps"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#whats-going-on-here",
+    "href": "bi_training/r_power_query.html#whats-going-on-here",
+    "title": "R in PowerQuery",
+    "section": "What’s going on here?",
+    "text": "What’s going on here?\nHere’s my R script line of PQM: = R.Execute(\"df &lt;- dataset\",[dataset=#\"Changed Type\"]). This line contains my whole R script as the left-hand side of R.Execute. Note that multiple lines get smooshed together, using #(lf) as a separator.\nThe query also specifies what dataset itself contains in the final part of the PQM expression. R objects are created by assigning a name (PQ calls them parameters) to a step or another query. If you’re brave, you can edit both sides of the R.Execute directly to e.g. create multiple R objects, or to tweak code.\nDo note you might need to twiddle permissions if you do get brave and write your R code directly in the formula bar: \nThe R script returns a table of results to PQ, with one row per object created:\n\n\nTable of results\n\nIn the second step, PQ then selects one of the R objects you created, and passes its values back as an ordinary PQ table: = #\"Run R script\"{[Name=\"df\"]}[Value]"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#one-dataset-in-multiple-objects-out",
+    "href": "bi_training/r_power_query.html#one-dataset-in-multiple-objects-out",
+    "title": "R in PowerQuery",
+    "section": "One dataset in, multiple objects out",
+    "text": "One dataset in, multiple objects out\nGo back and re-edit the script step to repeat the re-assignment:\n# 'dataset' holds the input data for this script\n\ndf &lt;- dataset\n\ndf2 &lt;- dataset\nNext, at the end of your applied steps, add a new step, and add the following PQM formula:\n= #\"Run R script\"{[Name=\"df2\"]}[Value]\nThis will return the df2 object you made in R to PQ.\nOnce you’ve checked your results, please delete that new step, and ammend your R script to remove the re-reassignment to create df2"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#packages",
+    "href": "bi_training/r_power_query.html#packages",
+    "title": "R in PowerQuery",
+    "section": "Packages",
+    "text": "Packages\nAt this stage, using packages will depend on your local R installation.\nDefinitely check you’re using the right version of R\nNow attach the dplyr package, and add a count expression to your df\nlibrary(dplyr)\n\ndf &lt;- dataset |&gt;\n    count(species)\nYou should see that the column names in your PQ dataset are copied over to R. Note that PQ is a bit more lax about what can be a legal column name than R, so make sure you know how to quote an odd column name in R. e.g.\ndf &lt;- dataset |&gt;\n    count(`species`) # with backticks, not quotes"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#a-better-approach-for-more-complex-scripts",
+    "href": "bi_training/r_power_query.html#a-better-approach-for-more-complex-scripts",
+    "title": "R in PowerQuery",
+    "section": "A better approach for more complex scripts",
+    "text": "A better approach for more complex scripts\nIf you open your PQM in the advanced editor, there’s a neater way to edit R code. I’ve tidied up my example to show where the R code ‘lives’. If you’re working with an R script, you can substitute that df &lt;- dataset expression with the whole contents of your script:"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#section",
+    "href": "bi_training/r_power_query.html#section",
+    "title": "R in PowerQuery",
+    "section": "",
+    "text": "Effectively, your R script now becomes a discrete chunk in your PQM source code - especially because PQM is generally indifferent to white space:"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#limitations",
+    "href": "bi_training/r_power_query.html#limitations",
+    "title": "R in PowerQuery",
+    "section": "Limitations",
+    "text": "Limitations\n\nno external editor support\ntibbles/data.frames only, no vectors/lists etc\nperfidious re: bringing in data directly from R\nlimitations around custom, proprietary, or unusual, packages in Power BI\nno support for merging multiple queries in R: one object in!\nlocal scope, so no defining R functions to use in lots of queries"
+  },
+  {
+    "objectID": "bi_training/r_power_query.html#ideas",
+    "href": "bi_training/r_power_query.html#ideas",
+    "title": "R in PowerQuery",
+    "section": "Ideas",
+    "text": "Ideas\ndataset |&gt;\n    readr::write_csv(\"C:\\\\escapee.csv\")\ndf &lt;- file.choose() |&gt;\n    readr::read_csv() # possible, but messy\ndataset|&gt;\n  dplyr::group_split(species) |&gt;\n  `names&lt;-`(unique(sort(dataset$species))) |&gt;\n  list2env(.GlobalEnv)\nSource step: = R.Execute(\"file &lt;- readr::read_csv('C:\\\\file.csv')\")\nWith thanks to Andrew Young (NHS Greater Glasgow and Clyde), there’s an excellent way of improving the error handing using tryCatch:\ndf1 &lt;- tryCatch(\n  {\n    df |&gt;\n      filter(speies == \"Gentoo\") |&gt; # nb spelling\n      slice_head(n = 5)\n  },\n  error = function(e) {\n    tibble::tibble(Error = e$message,\n                   cause = conditionMessage(e$parent))\n  }\n)"
   },
   {
     "objectID": "bi_training/power_query_a_practical_introduction.html",
@@ -7532,6 +7623,83 @@
     "text": "Thanks\n\nmany thanks to Maria Botha-Lopez (NES) who patiently taught me how to do this when I was new to Power Automate"
   },
   {
+    "objectID": "bi_training/r_power_bi.html",
+    "href": "bi_training/r_power_bi.html",
+    "title": "R in Power BI",
+    "section": "",
+    "text": "No feedback found for this session"
+  },
+  {
+    "objectID": "bi_training/r_power_bi.html#welcome",
+    "href": "bi_training/r_power_bi.html#welcome",
+    "title": "R in Power BI",
+    "section": "Welcome",
+    "text": "Welcome\nThis is an intermediate-level session (🌶🌶) introducing some ways of using R scripts in Power BI.\nThe infrastructure for this session is unusually complicated, so please don’t be too disappointed if not everything we demonstrate in the session works for you. As a minimum, you’ll need the following to complete the session:\n\nPower BI Desktop\na working desktop R installation of some kind\nprior experience of building simple dashboards in Power BI (loading data, basic wrangling, visualisations)\nhappy writing R code"
+  },
+  {
+    "objectID": "bi_training/r_power_bi.html#setup",
+    "href": "bi_training/r_power_bi.html#setup",
+    "title": "R in Power BI",
+    "section": "Setup",
+    "text": "Setup\n\ncreate a new blank report in Power BI\nload the penguins dataset from the web (https://quarto.org/docs/computations/palmer-penguins.csv) - anonymous access is fine if you get a content warning, and you might also need to ignore privacy checks for this file too\nyou might also rename that data set to penguins to save typing later on in the session"
+  },
+  {
+    "objectID": "bi_training/r_power_bi.html#overview",
+    "href": "bi_training/r_power_bi.html#overview",
+    "title": "R in Power BI",
+    "section": "Overview",
+    "text": "Overview\nThere are two places where R scripts can be used in Power BI:\n\nin PowerQuery to help ETL (see related session)\nin Power BI proper, to produce visuals\n\nThere’s a common approach though, which is basically:\n\nPower BI sends data to R as a data frame named dataset\n\nYou write an R script directly in Power BI - or, in Power BI only, using an external IDE like Rstudio\nThat script runs using your local R installation\nPower BI takes whatever it returns and uses it"
+  },
+  {
+    "objectID": "bi_training/r_power_bi.html#r-versions",
+    "href": "bi_training/r_power_bi.html#r-versions",
+    "title": "R in Power BI",
+    "section": "R versions",
+    "text": "R versions\nYou may need to set your preferred R version (and IDE) using the main options menu:\n\n\nR versions dialogue\n\nI’d be very careful with this, especially if you have multiple versions, because your version will likely determine which libraries you have available in R here, so proceed with caution. But probably the latest version would be most likely to work properly?"
+  },
+  {
+    "objectID": "bi_training/r_power_bi.html#a-first-visualisation",
+    "href": "bi_training/r_power_bi.html#a-first-visualisation",
+    "title": "R in Power BI",
+    "section": "A first visualisation",
+    "text": "A first visualisation\nPower BI uses R just to generate visuals. That means that the output of your script needs to make a png. There are lots of ways to do that, but the briefest is with base R’s plot().\n\nin your new report, insert an R visual - you may need to Enable script visuals depending on your Power BI version etc\nwe need to add some data before we can edit our R script. from the penguins data, drag the bill_depth_mm column to the R script visual values field\nthen, at the foot of the R script editor, plot a simple histogram using hist(dataset$bill_depth_mm)\n\nthat should generate a simple (fairly dull) histogram plot for us on our report page:\n\n\n\nBill depth histogram"
+  },
+  {
+    "objectID": "bi_training/r_power_bi.html#more-data",
+    "href": "bi_training/r_power_bi.html#more-data",
+    "title": "R in Power BI",
+    "section": "More data",
+    "text": "More data\nWe can continue to add columns to the values field on our R script visual, and they’ll become available for use in R\n\nadd the bill_length_mm column \n\ntweak your code to plot length against depth: plot(dataset$bill_length_mm, dataset$bill_depth_mm) would be very suitable"
+  },
+  {
+    "objectID": "bi_training/r_power_bi.html#packages",
+    "href": "bi_training/r_power_bi.html#packages",
+    "title": "R in Power BI",
+    "section": "Packages",
+    "text": "Packages\nLoad packages in the usual way: I tend to do this by namespacing via package::function, but library(thingy) will work fine too. It’s using your local package library, so you may need to do a bit of dancing around between Rgui/Rstudio and Power BI if you need to add brand new packages.\n\nconvert your base-R plot to use ggplot2\nnow add species, and plot the different species as different colours\nyes, there’s no proper indenting, and it’s very annoying!\nit’s also usual for the visuals to come out very small on the report page, so a bit of theme_minimal(base_size = 24) is probably warranted"
+  },
+  {
+    "objectID": "bi_training/r_power_bi.html#a-better-way-of-writing-r-code",
+    "href": "bi_training/r_power_bi.html#a-better-way-of-writing-r-code",
+    "title": "R in Power BI",
+    "section": "A better way of writing R code",
+    "text": "A better way of writing R code\n\n\nOpen in external IDE\n\n\nuse the arrow to open your code in your external IDE (like Rstudio)\nmuch better support for the code, at the price of some gumpf in the headers to handle the data loading\nalso lets us understand how Power BI passes data over to R - basically just the columns you add to the visual\ntry now adding a slicer on island to your report page, and repeating the open in Rstudio process - you’ll see the filtering of the data in action"
+  },
+  {
+    "objectID": "bi_training/r_power_bi.html#publishing",
+    "href": "bi_training/r_power_bi.html#publishing",
+    "title": "R in Power BI",
+    "section": "Publishing",
+    "text": "Publishing\n\ntry publishing your report to your own workspace\nthen open in browser\nnote there’s something funny going on here with packages. As the R code is now executed in the cloud, rather than on your machine, the remote R installation can only use a select list of packages\n\nit’s worth testing publishing frequently, as it reveals many subtle limitations of R use that appear to work flawlessly in Power BI Desktop"
+  },
+  {
+    "objectID": "bi_training/r_power_bi.html#limitations",
+    "href": "bi_training/r_power_bi.html#limitations",
+    "title": "R in Power BI",
+    "section": "Limitations",
+    "text": "Limitations\n\ncreate a new R visual, add any column as data, and then repeat your graph code. This time though load the data directly from source using readr::read_csv(\"https://quarto.org/docs/computations/palmer-penguins.csv\"). Now publish. What happens?\ntry returning a table of data\n\nlibrary(gridExtra)\n\ndataset |&gt;\n  head() |&gt;\n  grid.table(rows = NULL, theme = ttheme_minimal(base_colour = \"brown\", base_size = 20))\n\ntry some code that depends on a private package\n\nKINDR::training_sessions(output_type = \"tibble\") |&gt;\n  ggplot() +\n  geom_histogram(aes(x = lubridate::floor_date(start, unit = \"months\")))\n\ndo some plotly!\n\nlibrary(plotly)\n\ndataset |&gt;\n  plot_ly(x = ~bill_length_mm, y = ~bill_depth_mm, type = \"scatter\")"
+  },
+  {
     "objectID": "bi_training/scope_of_the_possible_with_power_bi.html",
     "href": "bi_training/scope_of_the_possible_with_power_bi.html",
     "title": "Scope of the possible with Power BI",
@@ -9086,6 +9254,48 @@
     "text": "Quasiquotation\nA lot of this messing around is effectively concerned with switching between quoted- and unquoted-versions of column names. Quasiquotation is the fancy-sounding name for that messing around, and the tools required to do so:\n\nQuasiquotation is the combination of quoting an expression while allowing immediate evaluation (unquoting) of part of that expression. (rlang quasiquotation manual page)\n\nTo give the simplest possible example, !! gives a generic way of unquoting an argument:\n\nquoted_variable &lt;- \"age_from_var\"\n\nstranded_data |&gt; \n  rename(\"{quoted_variable}\" := age) |&gt;\n  select(!!quoted_variable)\n\n# A tibble: 768 × 1\n   age_from_var\n          &lt;int&gt;\n 1           50\n 2           31\n 3           32\n 4           69\n 5           33\n 6           75\n 7           26\n 8           64\n 9           53\n10           63\n# ℹ 758 more rows"
   },
   {
+    "objectID": "r_training/dbplyr_dtplyr.html",
+    "href": "r_training/dbplyr_dtplyr.html",
+    "title": "Introducing dtplyr and dbplyr",
+    "section": "",
+    "text": "No feedback found for this session"
+  },
+  {
+    "objectID": "r_training/dbplyr_dtplyr.html#about-this-session",
+    "href": "r_training/dbplyr_dtplyr.html#about-this-session",
+    "title": "Introducing dtplyr and dbplyr",
+    "section": "About this session",
+    "text": "About this session\n\n\n\n\n\n\nTipSession resources\n\n\n\n\n\n\nyou don’t need any infrastructure apart from an R setup\nsee the setup chunk below for packages\nyou should have a reasonable working knowledge of R and, specifically, dplyr"
+  },
+  {
+    "objectID": "r_training/dbplyr_dtplyr.html#setup",
+    "href": "r_training/dbplyr_dtplyr.html#setup",
+    "title": "Introducing dtplyr and dbplyr",
+    "section": "Setup",
+    "text": "Setup\nCreate a new project, install packages if needed, and attach the relevant packages.\n\n# install.packages(\"dplyr\")\n# install.packages(\"dtplyr\")\n# install.packages(\"dbplyr\")\n# install.packages(\"palmerpenguins\")\n# install.packages(\"DBI\") # needed, but no need to attach explicitly\n\nlibrary(dplyr)\nlibrary(dtplyr)\nlibrary(dbplyr)\nlibrary(palmerpenguins)"
+  },
+  {
+    "objectID": "r_training/dbplyr_dtplyr.html#what",
+    "href": "r_training/dbplyr_dtplyr.html#what",
+    "title": "Introducing dtplyr and dbplyr",
+    "section": "What?",
+    "text": "What?\n\ndplyr is great! Easy to read and write, nicely compatible with other R tools, with a chunky user-base and nice docs\ndplyr is also a) slow and b) holds your data in memory\nthat means that when your data gets big (or complicated, or remote,…) dplyr becomes slow and annoying\nthe dream: write dplyr, but execute something else more capable of tackling the big data stuff\nboth dtplyr and dbplyr are both flavours of execute something else while writing dplyr\n\n\ndtplyr = write dplyr, run data.table\n\n\ndbplyr = write dplyr, run SQL"
+  },
+  {
+    "objectID": "r_training/dbplyr_dtplyr.html#dtplyr",
+    "href": "r_training/dbplyr_dtplyr.html#dtplyr",
+    "title": "Introducing dtplyr and dbplyr",
+    "section": "dtplyr",
+    "text": "dtplyr\nWhy not just write data.table directly? Largely because it’s very unlike ordinary R code:\n\nlibrary(data.table)\n\npeng_dt &lt;- data.table(penguins)\npeng_dt[island == \"Dream\"] # filter\n\n       species island bill_length_mm bill_depth_mm flipper_length_mm\n        &lt;fctr&gt; &lt;fctr&gt;          &lt;num&gt;         &lt;num&gt;             &lt;int&gt;\n  1:    Adelie  Dream           39.5          16.7               178\n  2:    Adelie  Dream           37.2          18.1               178\n  3:    Adelie  Dream           39.5          17.8               188\n  4:    Adelie  Dream           40.9          18.9               184\n  5:    Adelie  Dream           36.4          17.0               195\n ---                                                                \n120: Chinstrap  Dream           55.8          19.8               207\n121: Chinstrap  Dream           43.5          18.1               202\n122: Chinstrap  Dream           49.6          18.2               193\n123: Chinstrap  Dream           50.8          19.0               210\n124: Chinstrap  Dream           50.2          18.7               198\n     body_mass_g    sex  year\n           &lt;int&gt; &lt;fctr&gt; &lt;int&gt;\n  1:        3250 female  2007\n  2:        3900   male  2007\n  3:        3300 female  2007\n  4:        3900   male  2007\n  5:        3325 female  2007\n ---                         \n120:        4000   male  2009\n121:        3400 female  2009\n122:        3775   male  2009\n123:        4100   male  2009\n124:        3775 female  2009\n\npeng_dt[,.(bill_length_mm)] # select\n\n     bill_length_mm\n              &lt;num&gt;\n  1:           39.1\n  2:           39.5\n  3:           40.3\n  4:             NA\n  5:           36.7\n ---               \n340:           55.8\n341:           43.5\n342:           49.6\n343:           50.8\n344:           50.2\n\npeng_dt[,bill_length_mm] # pull or $\n\n  [1] 39.1 39.5 40.3   NA 36.7 39.3 38.9 39.2 34.1 42.0 37.8 37.8 41.1 38.6 34.6\n [16] 36.6 38.7 42.5 34.4 46.0 37.8 37.7 35.9 38.2 38.8 35.3 40.6 40.5 37.9 40.5\n [31] 39.5 37.2 39.5 40.9 36.4 39.2 38.8 42.2 37.6 39.8 36.5 40.8 36.0 44.1 37.0\n [46] 39.6 41.1 37.5 36.0 42.3 39.6 40.1 35.0 42.0 34.5 41.4 39.0 40.6 36.5 37.6\n [61] 35.7 41.3 37.6 41.1 36.4 41.6 35.5 41.1 35.9 41.8 33.5 39.7 39.6 45.8 35.5\n [76] 42.8 40.9 37.2 36.2 42.1 34.6 42.9 36.7 35.1 37.3 41.3 36.3 36.9 38.3 38.9\n [91] 35.7 41.1 34.0 39.6 36.2 40.8 38.1 40.3 33.1 43.2 35.0 41.0 37.7 37.8 37.9\n[106] 39.7 38.6 38.2 38.1 43.2 38.1 45.6 39.7 42.2 39.6 42.7 38.6 37.3 35.7 41.1\n[121] 36.2 37.7 40.2 41.4 35.2 40.6 38.8 41.5 39.0 44.1 38.5 43.1 36.8 37.5 38.1\n[136] 41.1 35.6 40.2 37.0 39.7 40.2 40.6 32.1 40.7 37.3 39.0 39.2 36.6 36.0 37.8\n[151] 36.0 41.5 46.1 50.0 48.7 50.0 47.6 46.5 45.4 46.7 43.3 46.8 40.9 49.0 45.5\n[166] 48.4 45.8 49.3 42.0 49.2 46.2 48.7 50.2 45.1 46.5 46.3 42.9 46.1 44.5 47.8\n[181] 48.2 50.0 47.3 42.8 45.1 59.6 49.1 48.4 42.6 44.4 44.0 48.7 42.7 49.6 45.3\n[196] 49.6 50.5 43.6 45.5 50.5 44.9 45.2 46.6 48.5 45.1 50.1 46.5 45.0 43.8 45.5\n[211] 43.2 50.4 45.3 46.2 45.7 54.3 45.8 49.8 46.2 49.5 43.5 50.7 47.7 46.4 48.2\n[226] 46.5 46.4 48.6 47.5 51.1 45.2 45.2 49.1 52.5 47.4 50.0 44.9 50.8 43.4 51.3\n[241] 47.5 52.1 47.5 52.2 45.5 49.5 44.5 50.8 49.4 46.9 48.4 51.1 48.5 55.9 47.2\n[256] 49.1 47.3 46.8 41.7 53.4 43.3 48.1 50.5 49.8 43.5 51.5 46.2 55.1 44.5 48.8\n[271] 47.2   NA 46.8 50.4 45.2 49.9 46.5 50.0 51.3 45.4 52.7 45.2 46.1 51.3 46.0\n[286] 51.3 46.6 51.7 47.0 52.0 45.9 50.5 50.3 58.0 46.4 49.2 42.4 48.5 43.2 50.6\n[301] 46.7 52.0 50.5 49.5 46.4 52.8 40.9 54.2 42.5 51.0 49.7 47.5 47.6 52.0 46.9\n[316] 53.5 49.0 46.2 50.9 45.5 50.9 50.8 50.1 49.0 51.5 49.8 48.1 51.4 45.7 50.7\n[331] 42.5 52.2 45.2 49.3 50.2 45.6 51.9 46.8 45.7 55.8 43.5 49.6 50.8 50.2\n\npeng_dt[,.N, island] # count\n\n      island     N\n      &lt;fctr&gt; &lt;int&gt;\n1: Torgersen    52\n2:    Biscoe   168\n3:     Dream   124\n\n\nIt’s actually a great system if you have the time to spend getting comfortable with it: really a very concise way of writing SQL-ish expressions as we explore in our training session on the topic. But data.table code is hard to improvise, and it does take a bit of time and practice to get comfortable working in this way, especially if you’ve spent lots of time writing nice literate tidyverse code.\nEnter dtplyr where we get to do things in data.table by learning three functions:\n\npeng_dtp &lt;- dtplyr::lazy_dt(penguins) # create a dtplyr object\n\npeng_dtp |&gt;\n  as_tibble() # if you need to get your results back as a proper tibble\n\n# A tibble: 344 × 8\n   species island    bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n   &lt;fct&gt;   &lt;fct&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;int&gt;       &lt;int&gt;\n 1 Adelie  Torgersen           39.1          18.7               181        3750\n 2 Adelie  Torgersen           39.5          17.4               186        3800\n 3 Adelie  Torgersen           40.3          18                 195        3250\n 4 Adelie  Torgersen           NA            NA                  NA          NA\n 5 Adelie  Torgersen           36.7          19.3               193        3450\n 6 Adelie  Torgersen           39.3          20.6               190        3650\n 7 Adelie  Torgersen           38.9          17.8               181        3625\n 8 Adelie  Torgersen           39.2          19.6               195        4675\n 9 Adelie  Torgersen           34.1          18.1               193        3475\n10 Adelie  Torgersen           42            20.2               190        4250\n# ℹ 334 more rows\n# ℹ 2 more variables: sex &lt;fct&gt;, year &lt;int&gt;\n\npeng_dtp |&gt;\n  collect() # similarly, returns a tibble\n\n# A tibble: 344 × 8\n   species island    bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n   &lt;fct&gt;   &lt;fct&gt;              &lt;dbl&gt;         &lt;dbl&gt;             &lt;int&gt;       &lt;int&gt;\n 1 Adelie  Torgersen           39.1          18.7               181        3750\n 2 Adelie  Torgersen           39.5          17.4               186        3800\n 3 Adelie  Torgersen           40.3          18                 195        3250\n 4 Adelie  Torgersen           NA            NA                  NA          NA\n 5 Adelie  Torgersen           36.7          19.3               193        3450\n 6 Adelie  Torgersen           39.3          20.6               190        3650\n 7 Adelie  Torgersen           38.9          17.8               181        3625\n 8 Adelie  Torgersen           39.2          19.6               195        4675\n 9 Adelie  Torgersen           34.1          18.1               193        3475\n10 Adelie  Torgersen           42            20.2               190        4250\n# ℹ 334 more rows\n# ℹ 2 more variables: sex &lt;fct&gt;, year &lt;int&gt;\n\n\nOtherwise you can largely just start plugging in dplyr code:\n\npeng_dtp |&gt;\n  filter(island == \"Dream\")\n\nSource: local data table [124 x 8]\nCall:   `_DT1`[island == \"Dream\"]\n\n  species island bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n  &lt;fct&gt;   &lt;fct&gt;           &lt;dbl&gt;         &lt;dbl&gt;             &lt;int&gt;       &lt;int&gt;\n1 Adelie  Dream            39.5          16.7               178        3250\n2 Adelie  Dream            37.2          18.1               178        3900\n3 Adelie  Dream            39.5          17.8               188        3300\n4 Adelie  Dream            40.9          18.9               184        3900\n5 Adelie  Dream            36.4          17                 195        3325\n6 Adelie  Dream            39.2          21.1               196        4150\n# ℹ 118 more rows\n# ℹ 2 more variables: sex &lt;fct&gt;, year &lt;int&gt;\n\n# Use as.data.table()/as.data.frame()/as_tibble() to access results\n\npeng_dtp |&gt;\n  select(bill_length_mm)\n\nSource: local data table [344 x 1]\nCall:   `_DT1`[, .(bill_length_mm)]\n\n  bill_length_mm\n           &lt;dbl&gt;\n1           39.1\n2           39.5\n3           40.3\n4           NA  \n5           36.7\n6           39.3\n# ℹ 338 more rows\n\n# Use as.data.table()/as.data.frame()/as_tibble() to access results\n\npeng_dtp |&gt;\n  pull(bill_length_mm)\n\n  [1] 39.1 39.5 40.3   NA 36.7 39.3 38.9 39.2 34.1 42.0 37.8 37.8 41.1 38.6 34.6\n [16] 36.6 38.7 42.5 34.4 46.0 37.8 37.7 35.9 38.2 38.8 35.3 40.6 40.5 37.9 40.5\n [31] 39.5 37.2 39.5 40.9 36.4 39.2 38.8 42.2 37.6 39.8 36.5 40.8 36.0 44.1 37.0\n [46] 39.6 41.1 37.5 36.0 42.3 39.6 40.1 35.0 42.0 34.5 41.4 39.0 40.6 36.5 37.6\n [61] 35.7 41.3 37.6 41.1 36.4 41.6 35.5 41.1 35.9 41.8 33.5 39.7 39.6 45.8 35.5\n [76] 42.8 40.9 37.2 36.2 42.1 34.6 42.9 36.7 35.1 37.3 41.3 36.3 36.9 38.3 38.9\n [91] 35.7 41.1 34.0 39.6 36.2 40.8 38.1 40.3 33.1 43.2 35.0 41.0 37.7 37.8 37.9\n[106] 39.7 38.6 38.2 38.1 43.2 38.1 45.6 39.7 42.2 39.6 42.7 38.6 37.3 35.7 41.1\n[121] 36.2 37.7 40.2 41.4 35.2 40.6 38.8 41.5 39.0 44.1 38.5 43.1 36.8 37.5 38.1\n[136] 41.1 35.6 40.2 37.0 39.7 40.2 40.6 32.1 40.7 37.3 39.0 39.2 36.6 36.0 37.8\n[151] 36.0 41.5 46.1 50.0 48.7 50.0 47.6 46.5 45.4 46.7 43.3 46.8 40.9 49.0 45.5\n[166] 48.4 45.8 49.3 42.0 49.2 46.2 48.7 50.2 45.1 46.5 46.3 42.9 46.1 44.5 47.8\n[181] 48.2 50.0 47.3 42.8 45.1 59.6 49.1 48.4 42.6 44.4 44.0 48.7 42.7 49.6 45.3\n[196] 49.6 50.5 43.6 45.5 50.5 44.9 45.2 46.6 48.5 45.1 50.1 46.5 45.0 43.8 45.5\n[211] 43.2 50.4 45.3 46.2 45.7 54.3 45.8 49.8 46.2 49.5 43.5 50.7 47.7 46.4 48.2\n[226] 46.5 46.4 48.6 47.5 51.1 45.2 45.2 49.1 52.5 47.4 50.0 44.9 50.8 43.4 51.3\n[241] 47.5 52.1 47.5 52.2 45.5 49.5 44.5 50.8 49.4 46.9 48.4 51.1 48.5 55.9 47.2\n[256] 49.1 47.3 46.8 41.7 53.4 43.3 48.1 50.5 49.8 43.5 51.5 46.2 55.1 44.5 48.8\n[271] 47.2   NA 46.8 50.4 45.2 49.9 46.5 50.0 51.3 45.4 52.7 45.2 46.1 51.3 46.0\n[286] 51.3 46.6 51.7 47.0 52.0 45.9 50.5 50.3 58.0 46.4 49.2 42.4 48.5 43.2 50.6\n[301] 46.7 52.0 50.5 49.5 46.4 52.8 40.9 54.2 42.5 51.0 49.7 47.5 47.6 52.0 46.9\n[316] 53.5 49.0 46.2 50.9 45.5 50.9 50.8 50.1 49.0 51.5 49.8 48.1 51.4 45.7 50.7\n[331] 42.5 52.2 45.2 49.3 50.2 45.6 51.9 46.8 45.7 55.8 43.5 49.6 50.8 50.2\n\npeng_dtp |&gt;\n  count(island)\n\nSource: local data table [3 x 2]\nCall:   `_DT1`[, .(n = .N), keyby = .(island)]\n\n  island        n\n  &lt;fct&gt;     &lt;int&gt;\n1 Biscoe      168\n2 Dream       124\n3 Torgersen    52\n\n# Use as.data.table()/as.data.frame()/as_tibble() to access results\n\n\nThere are also some non-dplyr bits of tidyverse to play with too - check the reference:\n\npeng_dtp |&gt;\n  # select() |&gt;\n  tidyr::pivot_longer(contains(\"mm\"))\n\nSource: local data table [1,032 x 7]\nCall:   melt(`_DT1`, measure.vars = c(\"bill_length_mm\", \"bill_depth_mm\", \n\"flipper_length_mm\"), variable.name = \"name\", variable.factor = FALSE)\n\n  species island    body_mass_g sex     year name           value\n  &lt;fct&gt;   &lt;fct&gt;           &lt;int&gt; &lt;fct&gt;  &lt;int&gt; &lt;chr&gt;          &lt;dbl&gt;\n1 Adelie  Torgersen        3750 male    2007 bill_length_mm  39.1\n2 Adelie  Torgersen        3800 female  2007 bill_length_mm  39.5\n3 Adelie  Torgersen        3250 female  2007 bill_length_mm  40.3\n4 Adelie  Torgersen          NA &lt;NA&gt;    2007 bill_length_mm  NA  \n5 Adelie  Torgersen        3450 female  2007 bill_length_mm  36.7\n6 Adelie  Torgersen        3650 male    2007 bill_length_mm  39.3\n# ℹ 1,026 more rows\n\n# Use as.data.table()/as.data.frame()/as_tibble() to access results\n\n\nIf you want to find out what’s going on in Narnia data.table land, you can use show_query()\n\npeng_dtp |&gt;\n  count(island) |&gt;\n  show_query()\n\n`_DT1`[, .(n = .N), keyby = .(island)]\n\n\nThis is pretty interesting, and a delightfully lazy way to brush up on your data.table syntax:\n\npeng_dtp |&gt;\n  filter(island == \"Dream\") |&gt;\n  select(island, bill_length_mm) |&gt;\n  mutate(bill_length_rods = bill_length_mm / 5029.2) |&gt;\n  show_query()\n\n`_DT1`[island == \"Dream\", .(island, bill_length_mm)][, `:=`(bill_length_rods = bill_length_mm/5029.2)]\n\n\n\npeng_dtp_inter_nc &lt;- peng_dtp |&gt;\n  mutate(bill_vol = bill_length_mm * bill_depth_mm) \n\npeng_dtp_inter &lt;- peng_dtp |&gt;\n  mutate(bill_vol = bill_length_mm * bill_depth_mm) |&gt;\n  compute() # intermediate assignment\n\nwaldo::compare(peng_dtp_inter_nc, peng_dtp_inter)\n\n`old` is length 10\n`new` is length 8\n\n`class(old)`: \"dtplyr_step_mutate\" \"dtplyr_step\"\n`class(new)`: \"dtplyr_step_assign\" \"dtplyr_step\"\n\n     names(old)      | names(new)         \n [5] \"implicit_copy\" | \"implicit_copy\" [5]\n [6] \"needs_copy\"    | \"needs_copy\"    [6]\n [7] \"env\"           | \"env\"           [7]\n [8] \"arrange\"       - \"name\"          [8]\n [9] \"new_vars\"      -                    \n[10] \"use_braces\"    -                    \n\n`old$parent` is length 8\n`new$parent` is length 10\n\n`class(old$parent)`: \"dtplyr_step_first\"  \"dtplyr_step\"\n`class(new$parent)`: \"dtplyr_step_mutate\" \"dtplyr_step\"\n\n    names(old$parent) | names(new$parent)     \n[5] \"implicit_copy\"   | \"implicit_copy\"   [5] \n[6] \"needs_copy\"      | \"needs_copy\"      [6] \n[7] \"env\"             | \"env\"             [7] \n[8] \"name\"            - \"arrange\"         [8] \n                      - \"new_vars\"        [9] \n                      - \"use_braces\"      [10]\n\n`class(old$parent$parent)`: \"data.table\"        \"data.frame\" \n`class(new$parent$parent)`: \"dtplyr_step_first\" \"dtplyr_step\"\n\n    names(old$parent$parent) | names(new$parent$parent)    \n[1] \"species\"                - \"parent\"                 [1]\n[2] \"island\"                 - \"vars\"                   [2]\n[3] \"bill_length_mm\"         - \"groups\"                 [3]\n[4] \"bill_depth_mm\"          - \"locals\"                 [4]\n[5] \"flipper_length_mm\"      - \"implicit_copy\"          [5]\n[6] \"body_mass_g\"            - \"needs_copy\"             [6]\n[7] \"sex\"                    - \"env\"                    [7]\n[8] \"year\"                   - \"name\"                   [8]\n\n`attr(old$parent$parent, 'row.names')` is an integer vector (1, 2, 3, 4, 5, ...)\n`attr(new$parent$parent, 'row.names')` is absent\n\n`old$parent$parent$species` is an S3 object of class &lt;factor&gt;, an integer vector\n`new$parent$parent$species` is absent\n\nAnd 30 more differences ..."
+  },
+  {
+    "objectID": "r_training/dbplyr_dtplyr.html#dbplyr",
+    "href": "r_training/dbplyr_dtplyr.html#dbplyr",
+    "title": "Introducing dtplyr and dbplyr",
+    "section": "dbplyr",
+    "text": "dbplyr\ndbplyr takes a similar approach to dtplyr, but has much more flexibility about source data. You can easily e.g. connect to a remote server or similar using DBI. To keep this session manageable, we’ll create an in-memory SQLite database as a demonstration of how dbplyr might be used to manage large datasets in R:\n\ncon &lt;- DBI::dbConnect(RSQLite::SQLite(), dbname = \":memory:\") # create an object containing details of how to connect to an in-memory db\n\ncopy_to(con, penguins, \"pengs\") # connect, and add the penguins dataset as a table called pengs\n\nWe could access this db directly using SQL queries with a bit of help from the DBI package:\n\ncon |&gt; \n  DBI::dbGetQuery('SELECT * FROM pengs WHERE island == \"Dream\" LIMIT 5') # filter to keep the preview a sensible length\n\n  species island bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n1  Adelie  Dream           39.5          16.7               178        3250\n2  Adelie  Dream           37.2          18.1               178        3900\n3  Adelie  Dream           39.5          17.8               188        3300\n4  Adelie  Dream           40.9          18.9               184        3900\n5  Adelie  Dream           36.4          17.0               195        3325\n     sex year\n1 female 2007\n2   male 2007\n3 female 2007\n4   male 2007\n5 female 2007\n\ncon |&gt; \n  DBI::dbGetQuery('SELECT bill_length_mm FROM pengs LIMIT 5') # select\n\n  bill_length_mm\n1           39.1\n2           39.5\n3           40.3\n4             NA\n5           36.7\n\ncon |&gt;\n  DBI::dbGetQuery('SELECT island, count(*) as n FROM pengs GROUP BY island')\n\n     island   n\n1    Biscoe 168\n2     Dream 124\n3 Torgersen  52\n\n\nAgain, SQL is great if you have time to learn it properly - although writing SQL queries nested inside brackets is pretty nasty - but for occasional use (or learning) dbplyr is even better. Confusingly, our core function comes from the dplyr package - dplyr::tbl() - which grabs data from our database, and allows us to use ordinary dplyr tools to modify it:\n\ntbl(con, \"pengs\") |&gt;\n  filter(island == \"Dream\") # to return a db preview\n\n# A query:  ?? x 8\n# Database: sqlite 3.53.2 [:memory:]\n   species island bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n   &lt;chr&gt;   &lt;chr&gt;           &lt;dbl&gt;         &lt;dbl&gt;             &lt;int&gt;       &lt;int&gt;\n 1 Adelie  Dream            39.5          16.7               178        3250\n 2 Adelie  Dream            37.2          18.1               178        3900\n 3 Adelie  Dream            39.5          17.8               188        3300\n 4 Adelie  Dream            40.9          18.9               184        3900\n 5 Adelie  Dream            36.4          17                 195        3325\n 6 Adelie  Dream            39.2          21.1               196        4150\n 7 Adelie  Dream            38.8          20                 190        3950\n 8 Adelie  Dream            42.2          18.5               180        3550\n 9 Adelie  Dream            37.6          19.3               181        3300\n10 Adelie  Dream            39.8          19.1               184        4650\n# ℹ more rows\n# ℹ 2 more variables: sex &lt;chr&gt;, year &lt;int&gt;\n\n\nThat’s a preview - see e.g. the ?? number of rows. We do need to add a dplyr::collect() to turn that preview back into a proper tibble:\n\ntbl(con, \"pengs\") |&gt;\n  filter(island == \"Dream\") |&gt;\n  collect() # to return a proper tibble\n\n# A tibble: 124 × 8\n   species island bill_length_mm bill_depth_mm flipper_length_mm body_mass_g\n   &lt;chr&gt;   &lt;chr&gt;           &lt;dbl&gt;         &lt;dbl&gt;             &lt;int&gt;       &lt;int&gt;\n 1 Adelie  Dream            39.5          16.7               178        3250\n 2 Adelie  Dream            37.2          18.1               178        3900\n 3 Adelie  Dream            39.5          17.8               188        3300\n 4 Adelie  Dream            40.9          18.9               184        3900\n 5 Adelie  Dream            36.4          17                 195        3325\n 6 Adelie  Dream            39.2          21.1               196        4150\n 7 Adelie  Dream            38.8          20                 190        3950\n 8 Adelie  Dream            42.2          18.5               180        3550\n 9 Adelie  Dream            37.6          19.3               181        3300\n10 Adelie  Dream            39.8          19.1               184        4650\n# ℹ 114 more rows\n# ℹ 2 more variables: sex &lt;chr&gt;, year &lt;int&gt;\n\n\nLike dtplyr::show_query, we can see how dbplyr translates our code into SQL:\n\ntbl(con, \"pengs\") |&gt;\n  filter(island == \"Dream\") |&gt;\n  select(species) |&gt;\n  dplyr::show_query() # for L&D purposes\n\n&lt;SQL&gt;\nSELECT `species`\nFROM `pengs`\nWHERE (`island` = 'Dream')\n\n\nYou can also see the query plan to understand how your query is being implemented:\n\ntbl(con, \"pengs\") |&gt;\n  filter(island == \"Dream\") |&gt;\n  select(species) |&gt;\n  dplyr::explain()\n\n&lt;SQL&gt;\nSELECT `species`\nFROM `pengs`\nWHERE (`island` = 'Dream')\n\n&lt;PLAN&gt;\n  id parent notused     detail\n1  2      0      99 SCAN pengs\n\n\nWhile our earlier examples have returned tibbles, we can also return a new SQL table. Here, we create a new table named dream_pengs:\n\ntbl(con, \"pengs\") |&gt;\n  filter(island == \"Dream\") |&gt;\n  select(species, bill_depth_mm) |&gt;\n  dplyr::compute(name = \"dream_pengs\")\n\n# A query:  ?? x 2\n# Database: sqlite 3.53.2 [:memory:]\n   species bill_depth_mm\n   &lt;chr&gt;           &lt;dbl&gt;\n 1 Adelie           16.7\n 2 Adelie           18.1\n 3 Adelie           17.8\n 4 Adelie           18.9\n 5 Adelie           17  \n 6 Adelie           21.1\n 7 Adelie           20  \n 8 Adelie           18.5\n 9 Adelie           19.3\n10 Adelie           19.1\n# ℹ more rows\n\n\nWe can then query that new table:\n\ntbl(con, \"dream_pengs\") |&gt;\n  collect()\n\n# A tibble: 124 × 2\n   species bill_depth_mm\n   &lt;chr&gt;           &lt;dbl&gt;\n 1 Adelie           16.7\n 2 Adelie           18.1\n 3 Adelie           17.8\n 4 Adelie           18.9\n 5 Adelie           17  \n 6 Adelie           21.1\n 7 Adelie           20  \n 8 Adelie           18.5\n 9 Adelie           19.3\n10 Adelie           19.1\n# ℹ 114 more rows\n\n\nIn addition to the copy_to approach that we explored earlier, we can also build new database objects in our R environment. That’s a two-step process: create a local lazy tibble (named new_peng):\n\nnew_peng &lt;- copy_inline(con, tibble(species = \"Humboldt\", bill_depth_mm = 31))\n\nnew_peng\n\n# A query:  ?? x 2\n# Database: sqlite 3.53.2 [:memory:]\n  species  bill_depth_mm\n  &lt;chr&gt;            &lt;dbl&gt;\n1 Humboldt            31\n\nnew_peng |&gt;\n  class()\n\n[1] \"tbl_SQLiteConnection\" \"tbl_dbi\"              \"tbl_sql\"             \n[4] \"tbl_lazy\"             \"tbl\"                 \n\n\nThen insert that lazy tibble into our database table. Here, we’ll use compute again to create a new summarised table:\n\nrows_insert(tbl(con, \"dream_pengs\"), new_peng, conflict = \"ignore\") |&gt;\n  count(species) |&gt;\n  compute(name = \"species_pengs\")\n\n# A query:  ?? x 2\n# Database: sqlite 3.53.2 [:memory:]\n  species       n\n  &lt;chr&gt;     &lt;int&gt;\n1 Adelie       56\n2 Chinstrap    68\n3 Humboldt      1\n\n\n\ntbl(con, \"species_pengs\") |&gt;\n  collect()\n\n# A tibble: 3 × 2\n  species       n\n  &lt;chr&gt;     &lt;int&gt;\n1 Adelie       56\n2 Chinstrap    68\n3 Humboldt      1"
+  },
+  {
     "objectID": "r_training/dplyr_group_summarise.html",
     "href": "r_training/dplyr_group_summarise.html",
     "title": "Summarising data with dplyr",
@@ -9399,6 +9609,83 @@
     "title": "A first plot with Plotly",
     "section": "Bonus",
     "text": "Bonus\nplotly\n\npenguins |&gt;\n  plot_ly(type = \"splom\", \n          color = ~species, \n          dimensions = list(\n            list(label='flipper_length_mm', values=~flipper_length_mm),\n            list(label='bill_depth_mm', values=~bill_depth_mm),\n            list(label='bill_length_mm', values=~bill_length_mm),\n            list(label='body_mass_g ', values=~body_mass_g )\n                            ),   \n          diagonal=list(visible=F))"
+  },
+  {
+    "objectID": "r_training/intro_duckdb.html",
+    "href": "r_training/intro_duckdb.html",
+    "title": "Introducing duckdb",
+    "section": "",
+    "text": "No feedback found for this session"
+  },
+  {
+    "objectID": "r_training/intro_duckdb.html#about-this-session",
+    "href": "r_training/intro_duckdb.html#about-this-session",
+    "title": "Introducing duckdb",
+    "section": "About this session",
+    "text": "About this session\nThis session is a free-standing introduction to duckdb in R. In this session, we’ll use the duckdb package as a database back-end, and demonstrate how to interact with that back-end using the DBI package. You might also be interested in our session on dbplyr as an alternative means of using your duckdb database.\n\n\n\n\n\n\nTipSession resources\n\n\n\n\n\n\nyou’ll need a reasonable working knowledge of R to enjoy this session\nno special infrastructure requirements other than a recent-ish R setup\nsee the setup chunk below for package requirements"
+  },
+  {
+    "objectID": "r_training/intro_duckdb.html#setup",
+    "href": "r_training/intro_duckdb.html#setup",
+    "title": "Introducing duckdb",
+    "section": "Setup",
+    "text": "Setup\nCreate a new project, and install and attach packages:\n\n# install.packages(\"pak\")\n# pak::pak(\"duckdb\") - or possibly install.packages(\"duckdb\", type = \"binary\")\n# pak::pak(\"DBI\")\n# pak::pak(\"palmerpenguins\")\n\nlibrary(duckdb)\nlibrary(dplyr) # surprisingly useful for working with databases\nlibrary(DBI)\nlibrary(palmerpenguins)\n\nmini_pengs &lt;- penguins |&gt;\n  select(species, island, sex, year, bill_length_mm) |&gt;\n  slice_sample(n = 5) # create a mini dataset of penguins"
+  },
+  {
+    "objectID": "r_training/intro_duckdb.html#what",
+    "href": "r_training/intro_duckdb.html#what",
+    "title": "Introducing duckdb",
+    "section": "What?",
+    "text": "What?\nDuckdb is a lightweight database backend that allows you to create comparatively high-performance databases on your local computer easily. That comes with two main advantages:\n\nIt’s a neat way of porting SQL projects to R, or allowing SQL-fluent colleagues to avoid having to relearn everything in R\nIt’s a great way of managing inconveniently large data on the desktop, or in other situations where resources are scarce\n\nHere’s the minimal example:\n\nmem_con &lt;- dbConnect(duckdb()) \n\nThis connection object represents an in-memory duckdb database. To add some data to that database, we can use duckdb::dbWriteTable:\n\nduckdb::dbWriteTable(conn = mem_con, name = \"pengs\", value = mini_pengs)\n\n# dplyr::copy_to(dest = mem_con,df = penguins, name = \"mini_pengs\") # just beware the names (and order) of arguments differs from the otherwise-similar dplyr::copy_to function\n\nThere are then a range of options for retrieving data. DBI::dbGetQuery executes a SQL query on your database, and returns a standard R data.frame:\n\nDBI::dbGetQuery(mem_con, \"SELECT * FROM pengs\")\n\n  species    island    sex year bill_length_mm\n1  Adelie Torgersen female 2008           35.9\n2  Adelie     Dream   &lt;NA&gt; 2007           37.5\n3  Adelie Torgersen   male 2008           35.1\n4  Adelie     Dream   male 2008           41.3\n5  Adelie     Dream female 2008           33.1\n\n\nThat allows you to execute any ordinary SQL query, although we’ll keep those very simple in this session:\n\nDBI::dbGetQuery(mem_con, \"SELECT * FROM pengs WHERE species = 'Adelie'\")\n\n  species    island    sex year bill_length_mm\n1  Adelie Torgersen female 2008           35.9\n2  Adelie     Dream   &lt;NA&gt; 2007           37.5\n3  Adelie Torgersen   male 2008           35.1\n4  Adelie     Dream   male 2008           41.3\n5  Adelie     Dream female 2008           33.1\n\n\nYou can also do much the same thing without writing SQL with the combination of dplyr and dbplyr:\n\ntbl(mem_con, \"pengs\") |&gt;\n  filter(species == \"Adelie\") |&gt;\n  collect() # collecting data from the query and returning a tibble\n\n# A tibble: 5 × 5\n  species island    sex     year bill_length_mm\n  &lt;fct&gt;   &lt;fct&gt;     &lt;fct&gt;  &lt;int&gt;          &lt;dbl&gt;\n1 Adelie  Torgersen female  2008           35.9\n2 Adelie  Dream     &lt;NA&gt;    2007           37.5\n3 Adelie  Torgersen male    2008           35.1\n4 Adelie  Dream     male    2008           41.3\n5 Adelie  Dream     female  2008           33.1"
+  },
+  {
+    "objectID": "r_training/intro_duckdb.html#on-disk-databases",
+    "href": "r_training/intro_duckdb.html#on-disk-databases",
+    "title": "Introducing duckdb",
+    "section": "On-disk databases",
+    "text": "On-disk databases\nOur duckDB database so far has lived in memory. Ideal for demo purposes, not great for durable production use. Luckily, we can write duckDB databases to disk. The substantive change is to supply a filepath for your database to dbConnect:\n\ndisk_con &lt;- dbConnect(duckdb(), dbdir = \"data/disk_con.duckdb\") \n\nThen write a table to that on-disk database:\n\nduckdb::dbWriteTable(conn = disk_con, name = \"pengs\", value = mini_pengs)\n\nWhich can then be queried in the usual way:\n\nDBI::dbGetQuery(disk_con, \"SELECT * FROM pengs WHERE species = 'Adelie'\")\n\n  species    island    sex year bill_length_mm\n1  Adelie Torgersen female 2008           35.9\n2  Adelie     Dream   &lt;NA&gt; 2007           37.5\n3  Adelie Torgersen   male 2008           35.1\n4  Adelie     Dream   male 2008           41.3\n5  Adelie     Dream female 2008           33.1\n\nDBI::dbListTables(disk_con)\n\n[1] \"pengs\"\n\nDBI::dbListFields(disk_con, \"pengs\")\n\n[1] \"species\"        \"island\"         \"sex\"            \"year\"          \n[5] \"bill_length_mm\""
+  },
+  {
+    "objectID": "r_training/intro_duckdb.html#referencing-tibblesdata.frames",
+    "href": "r_training/intro_duckdb.html#referencing-tibblesdata.frames",
+    "title": "Introducing duckdb",
+    "section": "Referencing tibbles/data.frames",
+    "text": "Referencing tibbles/data.frames\nLike creating a virtual table. Doesn’t copy any data, good for practice and preview.\n\nduckdb_register(mem_con, \"ref_pengs\", mini_pengs)\n\nDBI::dbGetQuery(mem_con, \"SELECT * FROM ref_pengs WHERE species = 'Adelie'\")\n\n  species    island    sex year bill_length_mm\n1  Adelie Torgersen female 2008           35.9\n2  Adelie     Dream   &lt;NA&gt; 2007           37.5\n3  Adelie Torgersen   male 2008           35.1\n4  Adelie     Dream   male 2008           41.3\n5  Adelie     Dream female 2008           33.1"
+  },
+  {
+    "objectID": "r_training/intro_duckdb.html#big-chunky-data",
+    "href": "r_training/intro_duckdb.html#big-chunky-data",
+    "title": "Introducing duckdb",
+    "section": "Big chunky data",
+    "text": "Big chunky data\nScotland makes available national prescribing data aggregated by dispenser and by medication type. That full data-set is pretty chunky indeed - roughly a couple of million rows of data per month, which is probably a bit larger than we can comfortably deal with in a training session, so we’ll use a slice of this data showing prescriptions in NHS Grampian to explore DuckDB as a tool for working with big(ish) data.\nHere’s some data-wranging code, which probably isn’t going to be of interest:\n\nCode# dispensers_2026july &lt;- phsopendata::get_resource(\"15e675c7-ac8d-4000-a690-b70a2d3d3a76\") |&gt;\n#   filter(HBT == \"S08000020\") # grab your Grampian\n\n# dispensers_2026july |&gt;\n# readr::write_rds(here::here(\"r_training/data/dispensers_2026july.rds\"))\n\n\nYou should download the sample data - approximately 20MB - and save it somewhere sensible in your current R project. We can then read that data as a tibble, which we can then register into our on-disk DB\n\ndata_path &lt;- \"r_training/data/dispensers_2026july.rds\" # change that to suit\n\ndispensers_2026july &lt;- readr::read_rds(here::here(data_path))\n\n# disk_con &lt;- dbConnect(duckdb(), dbdir = \"data/disk_con.duckdb\") # if you didn't set-up an on-disk DB above\n\nduckdb_register(disk_con, \"dispensers_2026july\", dispensers_2026july, overwrite = T) # otherwise overwriting a table causes duckdb_register to fail"
+  },
+  {
+    "objectID": "r_training/intro_duckdb.html#pulling-larger-data-sensibly",
+    "href": "r_training/intro_duckdb.html#pulling-larger-data-sensibly",
+    "title": "Introducing duckdb",
+    "section": "Pulling larger data sensibly",
+    "text": "Pulling larger data sensibly\nIt probably makes sense at this point to explore ways of working that don’t depend on the “do it all in one” approach of DBGetQuery, especially the useful combo of being able to formulate (and check) a SQL expression independently of fetching the results:\n\nall_dispensers &lt;- DBI::dbSendQuery(disk_con, \"SELECT * FROM dispensers_2026july\")\n\nDBI::dbFetch(all_dispensers, n = 12)\n\n         HBT DispLocationCode      DMDCode     BNFItemCode\n1  S08000020             4007           NA            &lt;NA&gt;\n2  S08000020             4007 1.001911e+15 1309000I0AAAAAA\n3  S08000020             4007 1.002411e+15 0501030L0AAABAB\n4  S08000020             4007 1.002511e+15 0204000R0AAAAAA\n5  S08000020             4007 1.004511e+15 0401010R0AAACAC\n6  S08000020             4007 1.004711e+15 0206020F0AAACAC\n7  S08000020             4007 1.004811e+15 0403030L0AAAAAA\n8  S08000020             4007 1.005311e+15 0209000C0AAAAAA\n9  S08000020             4007 1.005911e+15 0209000A0AAAKAK\n10 S08000020             4007 1.006911e+15 0206020F0AAADAD\n11 S08000020             4007 1.007111e+15 0202010B0AAACAC\n12 S08000020             4007 1.007211e+15 0206010K0AAACAC\n                           BNFItemDescription PrescribedType NumberOfPaidItems\n1                                        &lt;NA&gt;            VMP                 4\n2                     KETOCONAZOLE 2% SHAMPOO            VMP                 2\n3                  LYMECYCLINE 408MG CAPSULES            VMP                 6\n4  PROPRANOLOL 80MG MODIFIED-RELEASE CAPSULES            VMP                38\n5                      NITRAZEPAM 5MG TABLETS            VMP                16\n6    FELODIPINE 10MG MODIFIED-RELEASE TABLETS            VMP                12\n7                    FLUVOXAMINE 50MG TABLETS            VMP                 1\n8                    CLOPIDOGREL 75MG TABLETS            VMP                79\n9       ASPIRIN 75MG GASTRO-RESISTANT TABLETS            VMP                12\n10  FELODIPINE 2.5MG MODIFIED-RELEASE TABLETS            VMP                14\n11            BENDROFLUMETHIAZIDE 5MG TABLETS            VMP                 4\n12        ISOSORBIDE MONONITRATE 20MG TABLETS            VMP                 4\n   PaidQuantity GrossIngredientCost PaidDateMonth\n1           680              503.41        202607\n2           240               43.00        202607\n3           196               42.98        202607\n4          2107             4515.00        202607\n5           820               92.26        202607\n6           560               96.20        202607\n7            84               23.94        202607\n8          3399              184.52        202607\n9           588               42.42        202607\n10          672              136.32        202607\n11          168                5.88        202607\n12          280               20.65        202607\n\nDBI::dbGetStatement(all_dispensers)\n\n[1] \"SELECT * FROM dispensers_2026july\"\n\nDBI::dbColumnInfo(all_dispensers)\n\n                  name      type\n1                  HBT character\n2     DispLocationCode   numeric\n3              DMDCode   numeric\n4          BNFItemCode character\n5   BNFItemDescription character\n6       PrescribedType character\n7    NumberOfPaidItems   numeric\n8         PaidQuantity   numeric\n9  GrossIngredientCost   numeric\n10       PaidDateMonth   numeric"
+  },
+  {
+    "objectID": "r_training/intro_duckdb.html#simple-filter-and-summarise",
+    "href": "r_training/intro_duckdb.html#simple-filter-and-summarise",
+    "title": "Introducing duckdb",
+    "section": "Simple filter and summarise",
+    "text": "Simple filter and summarise\nWe could do that in dplyr:\n\ndispensers_2026july |&gt;\n  filter(stringr::str_detect(BNFItemCode, \"0209000A0AAA\")) |&gt;\n  summarise(.by = c(BNFItemCode, BNFItemDescription), PaidQuantity = sum(PaidQuantity))\n\n# A tibble: 3 × 3\n  BNFItemCode     BNFItemDescription                    PaidQuantity\n  &lt;chr&gt;           &lt;chr&gt;                                        &lt;dbl&gt;\n1 0209000A0AAAKAK ASPIRIN 75MG GASTRO-RESISTANT TABLETS       45647 \n2 0209000A0AAAJAJ ASPIRIN 75MG TABLETS                        30162 \n3 0209000A0AAABAB ASPIRIN 75MG DISPERSIBLE TABLETS           573612.\n\n\nHere’s the SQL version:\n\nDBI::dbGetQuery(disk_con, \"SELECT BNFItemCode, BNFItemDescription, SUM(PaidQuantity) AS PaidQuantity,  FROM dispensers_2026july WHERE BNFItemCode LIKE '0209000A0AAA%' GROUP BY BNFItemCode, BNFItemDescription\")\n\n      BNFItemCode                    BNFItemDescription PaidQuantity\n1 0209000A0AAABAB      ASPIRIN 75MG DISPERSIBLE TABLETS     573612.3\n2 0209000A0AAAJAJ                  ASPIRIN 75MG TABLETS      30162.0\n3 0209000A0AAAKAK ASPIRIN 75MG GASTRO-RESISTANT TABLETS      45647.0\n\n\nOr a transitional form using dbplyr:\n\ntbl(disk_con, \"dispensers_2026july\") |&gt;\n  filter(stringr::str_detect(BNFItemCode, \"0209000A0AAA\")) |&gt;\n  summarise(.by = c(BNFItemCode, BNFItemDescription), PaidQuantity = sum(PaidQuantity)) |&gt;\n  show_query() |&gt; # optional but very usefl\n  collect() \n\n&lt;SQL&gt;\nSELECT BNFItemCode, BNFItemDescription, SUM(PaidQuantity) AS PaidQuantity\nFROM dispensers_2026july\nWHERE (REGEXP_MATCHES(BNFItemCode, '0209000A0AAA'))\nGROUP BY BNFItemCode, BNFItemDescription\n\n\n# A tibble: 3 × 3\n  BNFItemCode     BNFItemDescription                    PaidQuantity\n  &lt;chr&gt;           &lt;chr&gt;                                        &lt;dbl&gt;\n1 0209000A0AAABAB ASPIRIN 75MG DISPERSIBLE TABLETS           573612.\n2 0209000A0AAAJAJ ASPIRIN 75MG TABLETS                        30162 \n3 0209000A0AAAKAK ASPIRIN 75MG GASTRO-RESISTANT TABLETS       45647"
+  },
+  {
+    "objectID": "r_training/intro_duckdb.html#benchmarking",
+    "href": "r_training/intro_duckdb.html#benchmarking",
+    "title": "Introducing duckdb",
+    "section": "Benchmarking",
+    "text": "Benchmarking\n\nCodelibrary(microbenchmark)\n\npresc_bench &lt;- microbenchmark::microbenchmark(\n\n  dplyr = dispensers_2026july |&gt;\n    filter(stringr::str_detect(BNFItemCode, \"0209000A0AAA\")) |&gt;\n    summarise(.by = c(BNFItemCode, BNFItemDescription), PaidQuantity = sum(PaidQuantity)),\n  \n  sql = DBI::dbGetQuery(disk_con, \"SELECT BNFItemCode, BNFItemDescription, SUM(PaidQuantity) AS PaidQuantity,  FROM dispensers_2026july WHERE BNFItemCode LIKE '0209000A0AAA%' GROUP BY BNFItemCode, BNFItemDescription\"),\n\n  dbplyr = tbl(disk_con, \"dispensers_2026july\") |&gt;\n    filter(stringr::str_detect(BNFItemCode, \"0209000A0AAA\")) |&gt;\n    summarise(.by = c(BNFItemCode, BNFItemDescription), PaidQuantity = sum(PaidQuantity)) |&gt;\n    collect()\n)\n\npresc_bench |&gt;\n  readr::write_rds(here::here(\"r_training/data/presc_bench.rds\")) |&gt;\n  autoplot()"
+  },
+  {
+    "objectID": "r_training/intro_duckdb.html#disconnecting",
+    "href": "r_training/intro_duckdb.html#disconnecting",
+    "title": "Introducing duckdb",
+    "section": "Disconnecting",
+    "text": "Disconnecting\nIt’s good practice to disconnect from a database when you finish working with it. Just supply your duckDB connection object to dbDisconnect:\n\nDBI::dbDisconnect(disk_con)\n\ntry(DBI::dbListTables(disk_con))\n\nError in dbSendQuery(conn, statement, ...) : Invalid connection\nℹ Context: rapi_prepare"
   },
   {
     "objectID": "r_training/leaflet.html",

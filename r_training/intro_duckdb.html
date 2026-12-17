@@ -107,8 +107,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><meta name="quarto:status" content="draft">
-<link rel="stylesheet" href="styles.css">
+}</script><link rel="stylesheet" href="styles.css">
 </head>
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
@@ -283,7 +282,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Draft</div><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
     <img src="../src/images/KLN_banner_v08b_short_200.png" alt="" class="navbar-logo light-content"><img src="../src/images/KLN_banner_v08b_short_200.png" alt="" class="navbar-logo dark-content"></a>
@@ -435,7 +434,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Create a new project, and install and attach packages:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
-<span><span class="co"># pak::pak("duckdb")</span></span>
+<span><span class="co"># pak::pak("duckdb") - or possibly install.packages("duckdb", type = "binary")</span></span>
 <span><span class="co"># pak::pak("DBI")</span></span>
 <span><span class="co"># pak::pak("palmerpenguins")</span></span>
 <span></span>
@@ -468,22 +467,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbGetQuery.html">dbGetQuery</a></span><span class="op">(</span><span class="va">mem_con</span>, <span class="st">"SELECT * FROM pengs"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>    species island    sex year bill_length_mm
-1    Gentoo Biscoe female 2008           42.6
-2    Adelie Biscoe   male 2009           38.2
-3    Adelie  Dream   male 2009           40.6
-4 Chinstrap  Dream female 2008           40.9
-5    Adelie  Dream female 2008           35.7</code></pre>
+<pre><code>  species    island    sex year bill_length_mm
+1  Adelie Torgersen female 2008           35.9
+2  Adelie     Dream   &lt;NA&gt; 2007           37.5
+3  Adelie Torgersen   male 2008           35.1
+4  Adelie     Dream   male 2008           41.3
+5  Adelie     Dream female 2008           33.1</code></pre>
 </div>
 </div>
 <p>That allows you to execute any ordinary SQL query, although we’ll keep those very simple in this session:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbGetQuery.html">dbGetQuery</a></span><span class="op">(</span><span class="va">mem_con</span>, <span class="st">"SELECT * FROM pengs WHERE species = 'Adelie'"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  species island    sex year bill_length_mm
-1  Adelie Biscoe   male 2009           38.2
-2  Adelie  Dream   male 2009           40.6
-3  Adelie  Dream female 2008           35.7</code></pre>
+<pre><code>  species    island    sex year bill_length_mm
+1  Adelie Torgersen female 2008           35.9
+2  Adelie     Dream   &lt;NA&gt; 2007           37.5
+3  Adelie Torgersen   male 2008           35.1
+4  Adelie     Dream   male 2008           41.3
+5  Adelie     Dream female 2008           33.1</code></pre>
 </div>
 </div>
 <p>You can also do much the same thing without writing SQL with the combination of dplyr and <a href="r_training/dbplyr_dtplyr.html">dbplyr</a>:</p>
@@ -492,12 +493,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="va">species</span> <span class="op">==</span> <span class="st">"Adelie"</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/compute.html">collect</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># collecting data from the query and returning a tibble</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 5
-  species island sex     year bill_length_mm
-  &lt;fct&gt;   &lt;fct&gt;  &lt;fct&gt;  &lt;int&gt;          &lt;dbl&gt;
-1 Adelie  Biscoe male    2009           38.2
-2 Adelie  Dream  male    2009           40.6
-3 Adelie  Dream  female  2008           35.7</code></pre>
+<pre><code># A tibble: 5 × 5
+  species island    sex     year bill_length_mm
+  &lt;fct&gt;   &lt;fct&gt;     &lt;fct&gt;  &lt;int&gt;          &lt;dbl&gt;
+1 Adelie  Torgersen female  2008           35.9
+2 Adelie  Dream     &lt;NA&gt;    2007           37.5
+3 Adelie  Torgersen male    2008           35.1
+4 Adelie  Dream     male    2008           41.3
+5 Adelie  Dream     female  2008           33.1</code></pre>
 </div>
 </div>
 </section><section id="on-disk-databases" class="level2"><h2 class="anchored" data-anchor-id="on-disk-databases">On-disk databases</h2>
@@ -513,10 +516,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbGetQuery.html">dbGetQuery</a></span><span class="op">(</span><span class="va">disk_con</span>, <span class="st">"SELECT * FROM pengs WHERE species = 'Adelie'"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  species island    sex year bill_length_mm
-1  Adelie Biscoe   male 2009           38.2
-2  Adelie  Dream   male 2009           40.6
-3  Adelie  Dream female 2008           35.7</code></pre>
+<pre><code>  species    island    sex year bill_length_mm
+1  Adelie Torgersen female 2008           35.9
+2  Adelie     Dream   &lt;NA&gt; 2007           37.5
+3  Adelie Torgersen   male 2008           35.1
+4  Adelie     Dream   male 2008           41.3
+5  Adelie     Dream female 2008           33.1</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbListTables.html">dbListTables</a></span><span class="op">(</span><span class="va">disk_con</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -535,10 +540,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span></span>
 <span><span class="fu">DBI</span><span class="fu">::</span><span class="fu"><a href="https://dbi.r-dbi.org/reference/dbGetQuery.html">dbGetQuery</a></span><span class="op">(</span><span class="va">mem_con</span>, <span class="st">"SELECT * FROM ref_pengs WHERE species = 'Adelie'"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  species island    sex year bill_length_mm
-1  Adelie Biscoe   male 2009           38.2
-2  Adelie  Dream   male 2009           40.6
-3  Adelie  Dream female 2008           35.7</code></pre>
+<pre><code>  species    island    sex year bill_length_mm
+1  Adelie Torgersen female 2008           35.9
+2  Adelie     Dream   &lt;NA&gt; 2007           37.5
+3  Adelie Torgersen   male 2008           35.1
+4  Adelie     Dream   male 2008           41.3
+5  Adelie     Dream female 2008           33.1</code></pre>
 </div>
 </div>
 </section><section id="big-chunky-data" class="level2"><h2 class="anchored" data-anchor-id="big-chunky-data">Big chunky data</h2>
@@ -552,7 +559,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span><span class="co"># readr::write_rds(here::here("r_training/data/dispensers_2026july.rds"))</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>You should <a href="data/dispensers_2026july.rds">download the sample data</a> - approximately 200MB - and save it somewhere sensible in your current R project. We can then read that data as a tibble, which we can then register into our on-disk DB</p>
+<p>You should <a href="data/dispensers_2026july.rds">download the sample data</a> - approximately 20MB - and save it somewhere sensible in your current R project. We can then read that data as a tibble, which we can then register into our on-disk DB</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">data_path</span> <span class="op">&lt;-</span> <span class="st">"r_training/data/dispensers_2026july.rds"</span> <span class="co"># change that to suit</span></span>
 <span></span>
