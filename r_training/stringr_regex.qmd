@@ -1,12 +1,14 @@
 ---
-title: Regular expressions in stringr
-date: 2026-03-25
-draft: true
-editor_options: 
-  chunk_output_type: console
+title: Regular expressions in R
+date: 2026-12-18
 execute: 
   echo: true
   eval: true
+  output: markup
+params:
+  sl_date: 2026-12-18
+  fn: Using regular expressions in R
+  id: KR67
 ---
 
 
@@ -15,37 +17,30 @@ execute:
 here::i_am("r_training/stringr_regex.qmd")
 library(here)
 
-hl <- function(text, regex){
-  # function to highlight regex-matched text in light green
-  # not useful here, but will be great for the regex in R session
-  
-  result_string <- stringr::str_replace_all(text, paste0("(", regex, ")"), paste0("<span style='background-color:lightgreen'>", "\\1", "</span>"))
-  
-  regex_string = paste0("`", gsub("\\\\", "\\", regex, fixed = T), "`")
-  
-  tibble::tibble(regex = c("input", "result"),
-                !!regex_string := c(text, result_string))  |>
-  knitr::kable()
-  
-}
+# use stringr::str_view("cat", "a", html = T) for demo
 ```
-
 
 ## A reminder about regular expressions
 
-Here's some sample data for this session:
+Here's the first few rows of some sample data for this session:
 
 ```{r}
 #| echo: false
 trial_names <- readr::read_rds(here::here("r_training/src/r_regex.rds"))
 
 trial_names |>
+  dplyr::slice(1:5) |>
   knitr::kable()
 ```
 
-It contains a number of different health and care organisation names. In this session, we'll use regular expressions to find, extract, and replace pieces of text.
+It contains a number of different health and care organisation names. In this session, we'll use regular expressions to find, extract, and replace pieces of text. 
 
-Please [download the rds file](src/r_regex.rds) and import into R. While there are several ways of doing that, a base-R solution would be something like the following:
+:::{.callout-note collapse=false appearance='default' icon=true}
+## Task
+- Create a new R project
+- Please [download the rds data file](src/r_regex.rds) into it
+- Then please import that data into your R session. While there are several ways of doing that, a base-R solution would be something like the following:
+
 
 ```{r}
 #| eval: false
@@ -55,18 +50,72 @@ trial_names <- readRDS("r_regex.rds")
 
 ```
 
+:::
 
-There are several ways of using regular expressions in R. The standard/classic/base-R way would be to use something like `grep`:
+## Regular expressions in base R
+
+There are a group of similar functions in base R that take some text, and a regular expression, and return matches in some way. The ur-function here is `grep`:
 
 ```{r}
-#| echo: true
-#| results: markup
-
-grep("NHS", trial_names$names) # indexes
-grepl("NHS", trial_names$names) # logical
+test_words <- c("hat", "cat", "mat", "mow")
+grep("at", test_words)
 ```
 
-`grepl` and co are a bit messy to use, because they don't pipe nicely (their first argument isn't the data). You can use them directly inside some tidyverse functions as-is:
+`grep` returns a vector of indexes by default - so if we wanted to return words we'd need to do something with indexing:
+
+```{r}
+test_words[grep("at", test_words)] # to find the "at"-containing words
+```
+
+A slightly-awkward alternative is to play with the `value` argument:
+
+```{r}
+grep("at", test_words, value = TRUE) # to return the character vector
+```
+
+
+`grep` also has the slightly odd property of taking the regex as the first argument, and the corpus of text you want to search as the second. This is confusing, because thanks to the tidyverse R is now pretty strongly opinionated that the first thing you pass to most functions is the data they're going to use. Apart from tripping yourself up where you occasionally try to use source text as a regex, the main upshot of this is that `grep` and friends are very messy to use with the pipe, necessitating the reluctant use of the anonymous formula syntax:
+
+```{r}
+#| warning: true
+try({
+  test_words |>
+    grep("at")
+})
+
+test_words |> 
+  (\(x) grep("at", x))() # this cannot be the local design optimum, surely?
+```
+
+:::{.callout-note collapse=false appearance='default' icon=true}
++ use `grep` to find words starting with "m" in our `test_words` vector
++ use `grep` to find words that don't contain an "o" in our `test_words` vector
+:::
+
+That said, `grep` and co do play nicely without messing around inside many tidyverse functions, as we'll see in a moment. Let's try a close relative of `grep` now:
+
+:::{.callout-note collapse=false appearance='default' icon=true}
+
++ update the following line of code to replace `grep` with `grepl`. What's the difference?
+
+```{r}
+#| eval: false
+
+grep("at", test_words)
+```
+
++ how would you use that output of `grepl` to return just the "at"-words?
+:::
+
+So `grepl`, which we can read now as grep-logical, gives a logical vector of true and false values for matched words.
+
+
+```{r}
+grep("at", test_words) # indexes
+grepl("at", test_words) # logical
+```
+
+That means `grepl` is very useful inside tidyverse functions:
 
 ```{r}
 #| eval: false
@@ -83,18 +132,6 @@ trial_names |>
 trial_names |>
   dplyr::filter(grepl("NHS", names))  |> # with dplyr::filter
   knitr::kable()
-```
-
-But trying to use them in a pipe means using some kind of anonymous function:
-
-```{r}
-#| eval: true
-#| echo: true
-#| results: markup
-
-trial_names$names |>
-  sort() |>
-  (\(x) grepl("NHS", x))()
 ```
 
 
@@ -145,6 +182,14 @@ stringr::str_extract(trial_names$names, "^\\w*")
 
 ## Validate some CHIs
 
+CHIs have ten numeric digits, with the first group LTE 31, the second LTE 12 (and potentially lots of checksum stuff at the end). Proper PHS methods package, but for fun...
+
+```{r}
+"1610791564" |>
+  str_detect("\\d{10}")
+
+
+```
 
 
 ## Groups
@@ -156,7 +201,7 @@ So far, our regular expressions have just matched a piece of text, and then sele
 - try the regex `NHS (GG&C)`
 :::
 
-![Groups example to match GG&C only when it follows NHS](src/images/groups_nhs.png)
+![Groups example to match GG&C only when it follows NHS](../skills/src/images/groups_nhs.png)
 
 That should select only `GG&C` when it follows NHS with a space. In other words, `NHS (GG&C)` is matched, but only the `GG&C` part is selected. We could tweak that to also pick up the final string in our test pool with a bit of quantification:
 
@@ -165,9 +210,18 @@ That should select only `GG&C` when it follows NHS with a space. In other words,
 - try the regex `NHS *(GG&*C)`
 :::
 
-![Adding quantification to match GGC with and without spaces](src/images/groups_quant.png)
+![Adding quantification to match GGC with and without spaces](../skills/src/images/groups_quant.png)
+
+## Case-insensitive matching
+
+```{r}
+grep("AT", test_words, ignore.case = T)
+grep("(?i)AT", test_words) # change the regex
+stringr::str_which(test_words, "(?i)AT")
+```
 
 
+## Acknowledgements
+Many thanks to participants in early runs of the introductory regular expressions training for making suggestions about parsing/validating numbers, and using groups.
 
-## Ack
-Participants in the earlier regex session for suggestions about parsing/validating numbers
+
