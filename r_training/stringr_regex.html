@@ -3,8 +3,8 @@
 <meta charset="UTF-8">
 <meta name="generator" content="quarto-1.11.9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<meta name="dcterms.date" content="2026-03-25">
-<title>Regular expressions in stringr – KIND training pages</title>
+<meta name="dcterms.date" content="2026-12-18">
+<title>Regular expressions in R – KIND training pages</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -79,9 +79,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-ad05a5a38c6411321077dc53c11fb529.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
+<link href="../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-0ea7be9e91e293f743ee58e57d3504a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light"><script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
@@ -107,8 +107,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
-}</script><meta name="quarto:status" content="draft">
-<link rel="stylesheet" href="styles.css">
+}</script><link rel="stylesheet" href="styles.css">
 </head>
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
@@ -283,7 +282,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Draft</div><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
+  <header id="quarto-header" class="headroom fixed-top"><nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site"><div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
     <img src="../src/images/KLN_banner_v08b_short_200.png" alt="" class="navbar-logo light-content"><img src="../src/images/KLN_banner_v08b_short_200.png" alt="" class="navbar-logo dark-content"></a>
@@ -362,10 +361,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
 <li><a href="#a-reminder-about-regular-expressions" id="toc-a-reminder-about-regular-expressions" class="nav-link active" data-scroll-target="#a-reminder-about-regular-expressions">A reminder about regular expressions</a></li>
+  <li><a href="#regular-expressions-in-base-r" id="toc-regular-expressions-in-base-r" class="nav-link" data-scroll-target="#regular-expressions-in-base-r">Regular expressions in base R</a></li>
   <li><a href="#stringr" id="toc-stringr" class="nav-link" data-scroll-target="#stringr">Stringr</a></li>
   <li><a href="#validate-some-chis" id="toc-validate-some-chis" class="nav-link" data-scroll-target="#validate-some-chis">Validate some CHIs</a></li>
   <li><a href="#groups" id="toc-groups" class="nav-link" data-scroll-target="#groups">Groups</a></li>
-  <li><a href="#ack" id="toc-ack" class="nav-link" data-scroll-target="#ack">Ack</a></li>
+  <li><a href="#case-insensitive-matching" id="toc-case-insensitive-matching" class="nav-link" data-scroll-target="#case-insensitive-matching">Case-insensitive matching</a></li>
+  <li><a href="#acknowledgements" id="toc-acknowledgements" class="nav-link" data-scroll-target="#acknowledgements">Acknowledgements</a></li>
   </ul></nav>
     <div class="quarto-margin-footer"><div class="margin-footer-item">
 <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
@@ -377,7 +378,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div></div></div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block default"><div class="quarto-title">
-<h1 class="title">Regular expressions in stringr</h1>
+<h1 class="title">Regular expressions in R</h1>
 </div>
 
 
@@ -388,7 +389,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">March 25, 2026</p>
+      <p class="date">December 18, 2026</p>
     </div>
   </div>
   
@@ -398,8 +399,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 </header><section id="a-reminder-about-regular-expressions" class="level2"><h2 class="anchored" data-anchor-id="a-reminder-about-regular-expressions">A reminder about regular expressions</h2>
-<p>Here’s some sample data for this session:</p>
-<table class="caption-top table">
+<p>Here’s the first few rows of some sample data for this session:</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
 <thead><tr class="header">
 <th style="text-align: left;">names</th>
 </tr></thead>
@@ -419,81 +422,137 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td style="text-align: left;">GG&amp;C General Surgery</td>
 </tr>
-<tr class="even">
-<td style="text-align: left;">NHSGGC.</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">NHS GGC</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">NHS Scotland/NHS GG&amp;C</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Greater Glasgow and Clyde</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">NHS greater galsgow and Clyde</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Aberdeenshire County Council</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Argyll and Bute HSCP</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Baillieston Community Care</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Centre for Sustainable Delivery / NHS Golden Jubilee</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">GCU</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Hanover Housing Association</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">NHS D&amp;G</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">NHS Healthcare Improvement Scotland</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Nhs Lothian</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">North Lanarkshire</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">SCVO (Scottish Council for Voluntary Organisations)</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">scottish care</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">The State Hospital</td>
-</tr>
 </tbody>
 </table>
+</div>
+</div>
 <p>It contains a number of different health and care organisation names. In this session, we’ll use regular expressions to find, extract, and replace pieces of text.</p>
-<p>Please <a href="src/r_regex.rds">download the rds file</a> and import into R. While there are several ways of doing that, a base-R solution would be something like the following:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Task
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<ul>
+<li>Create a new R project</li>
+<li>Please <a href="src/r_regex.rds">download the rds data file</a> into it</li>
+<li>Then please import that data into your R session. While there are several ways of doing that, a base-R solution would be something like the following:</li>
+</ul>
+<div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">utils</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/utils/download.file.html">download.file</a></span><span class="op">(</span><span class="st">"https://nes-dew.github.io/KIND-training/r_training/src/r_regex.rds"</span>, destfile <span class="op">=</span> <span class="st">"r_regex.rds"</span><span class="op">)</span></span>
 <span><span class="va">trial_names</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/readRDS.html">readRDS</a></span><span class="op">(</span><span class="st">"r_regex.rds"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>There are several ways of using regular expressions in R. The standard/classic/base-R way would be to use something like <code>grep</code>:</p>
+</div>
+</div>
+</div>
+</div>
+</section><section id="regular-expressions-in-base-r" class="level2"><h2 class="anchored" data-anchor-id="regular-expressions-in-base-r">Regular expressions in base R</h2>
+<p>There are a group of similar functions in base R that take some text, and a regular expression, and return matches in some way. The ur-function here is <code>grep</code>:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"NHS"</span>, <span class="va">trial_names</span><span class="op">$</span><span class="va">names</span><span class="op">)</span> <span class="co"># indexes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">test_words</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"hat"</span>, <span class="st">"cat"</span>, <span class="st">"mat"</span>, <span class="st">"mow"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"at"</span>, <span class="va">test_words</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1]  1  3  4  6  7  8 10 14 17 18</code></pre>
+<pre><code>[1] 1 2 3</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"NHS"</span>, <span class="va">trial_names</span><span class="op">$</span><span class="va">names</span><span class="op">)</span> <span class="co"># logical</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>grep</code> returns a vector of indexes by default - so if we wanted to return words we’d need to do something with indexing:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">test_words</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"at"</span>, <span class="va">test_words</span><span class="op">)</span><span class="op">]</span> <span class="co"># to find the "at"-containing words</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code> [1]  TRUE FALSE  TRUE  TRUE FALSE  TRUE  TRUE  TRUE FALSE  TRUE FALSE FALSE
-[13] FALSE  TRUE FALSE FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE</code></pre>
+<pre><code>[1] "hat" "cat" "mat"</code></pre>
 </div>
 </div>
-<p><code>grepl</code> and co are a bit messy to use, because they don’t pipe nicely (their first argument isn’t the data). You can use them directly inside some tidyverse functions as-is:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">trial_names</span> <span class="op">|&gt;</span></span>
+<p>A slightly-awkward alternative is to play with the <code>value</code> argument:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"at"</span>, <span class="va">test_words</span>, value <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="co"># to return the character vector</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "hat" "cat" "mat"</code></pre>
+</div>
+</div>
+<p><code>grep</code> also has the slightly odd property of taking the regex as the first argument, and the corpus of text you want to search as the second. This is confusing, because thanks to the tidyverse R is now pretty strongly opinionated that the first thing you pass to most functions is the data they’re going to use. Apart from tripping yourself up where you occasionally try to use source text as a regex, the main upshot of this is that <code>grep</code> and friends are very messy to use with the pipe, necessitating the reluctant use of the anonymous formula syntax:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/try.html">try</a></span><span class="op">(</span><span class="op">{</span></span>
+<span>  <span class="va">test_words</span> <span class="op">|&gt;</span></span>
+<span>    <span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"at"</span><span class="op">)</span></span>
+<span><span class="op">}</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in grep(test_words, "at"): argument 'pattern' has length &gt; 1 and only
+the first element will be used</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>integer(0)</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">test_words</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="op">(</span>\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"at"</span>, <span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">(</span><span class="op">)</span> <span class="co"># this cannot be the local design optimum, surely?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<ul>
+<li>use <code>grep</code> to find words starting with “m” in our <code>test_words</code> vector</li>
+<li>use <code>grep</code> to find words that don’t contain an “o” in our <code>test_words</code> vector</li>
+</ul>
+</div>
+</div>
+</div>
+<p>That said, <code>grep</code> and co do play nicely without messing around inside many tidyverse functions, as we’ll see in a moment. Let’s try a close relative of <code>grep</code> now:</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse show">
+<div class="callout-body-container callout-body">
+<ul>
+<li>update the following line of code to replace <code>grep</code> with <code>grepl</code>. What’s the difference?</li>
+</ul>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"at"</span>, <span class="va">test_words</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<ul>
+<li>how would you use that output of <code>grepl</code> to return just the “at”-words?</li>
+</ul>
+</div>
+</div>
+</div>
+<p>So <code>grepl</code>, which we can read now as grep-logical, gives a logical vector of true and false values for matched words.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"at"</span>, <span class="va">test_words</span><span class="op">)</span> <span class="co"># indexes</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"at"</span>, <span class="va">test_words</span><span class="op">)</span> <span class="co"># logical</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  TRUE  TRUE  TRUE FALSE</code></pre>
+</div>
+</div>
+<p>That means <code>grepl</code> is very useful inside tidyverse functions:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">trial_names</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"NHS"</span>, <span class="va">names</span><span class="op">)</span><span class="op">)</span> <span class="co"># with dplyr::filter</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <table class="caption-top table">
 <thead><tr class="header">
 <th style="text-align: left;">names</th>
@@ -530,21 +589,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">NHS Healthcare Improvement Scotland</td>
 </tr>
 </tbody>
-</table>
-<p>But trying to use them in a pipe means using some kind of anonymous function:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">trial_names</span><span class="op">$</span><span class="va">names</span> <span class="op">|&gt;</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/sort.html">sort</a></span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span>
-<span>  <span class="op">(</span>\<span class="op">(</span><span class="va">x</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/grep.html">grepl</a></span><span class="op">(</span><span class="st">"NHS"</span>, <span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">(</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code> [1] FALSE FALSE FALSE FALSE  TRUE FALSE FALSE FALSE FALSE  TRUE  TRUE  TRUE
-[13]  TRUE  TRUE  TRUE  TRUE FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE</code></pre>
-</div>
-</div>
-</section><section id="stringr" class="level2"><h2 class="anchored" data-anchor-id="stringr">Stringr</h2>
+</table></section><section id="stringr" class="level2"><h2 class="anchored" data-anchor-id="stringr">Stringr</h2>
 <p>A neater alternative (and the focus of this session) is to use the <code>stringr</code> package:</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://stringr.tidyverse.org">stringr</a></span><span class="op">)</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="https://stringr.tidyverse.org">stringr</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">trial_names</span><span class="op">$</span><span class="va">names</span>, <span class="st">"NHS"</span><span class="op">)</span> <span class="co"># effectively grepl but pipe-able</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -552,8 +600,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 [13] FALSE  TRUE FALSE FALSE  TRUE  TRUE FALSE FALSE FALSE FALSE FALSE</code></pre>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">trial_names</span> <span class="op">|&gt;</span></span>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">trial_names</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html">filter</a></span><span class="op">(</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="va">names</span>, <span class="st">"NHS"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <table class="caption-top table">
 <thead><tr class="header">
 <th style="text-align: left;">names</th>
@@ -592,7 +642,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_extract.html">str_extract</a></span><span class="op">(</span><span class="va">trial_names</span><span class="op">$</span><span class="va">names</span>, <span class="st">"NHS"</span><span class="op">)</span> <span class="co"># as vector</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_extract.html">str_extract</a></span><span class="op">(</span><span class="va">trial_names</span><span class="op">$</span><span class="va">names</span>, <span class="st">"NHS"</span><span class="op">)</span> <span class="co"># as vector</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "NHS" NA    "NHS" "NHS" NA    "NHS" "NHS" "NHS" NA    "NHS" NA    NA   
 [13] NA    "NHS" NA    NA    "NHS" "NHS" NA    NA    NA    NA    NA   </code></pre>
@@ -600,7 +650,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>One R-specific gotcha: any regex that contains a <code>\</code> needs doubling in R - so <code>\w</code> becomes <code>\\w</code> etc.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_extract.html">str_extract</a></span><span class="op">(</span><span class="va">trial_names</span><span class="op">$</span><span class="va">names</span>, <span class="st">"^\\w*"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_extract.html">str_extract</a></span><span class="op">(</span><span class="va">trial_names</span><span class="op">$</span><span class="va">names</span>, <span class="st">"^\\w*"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code> [1] "NHS"           "Catering"      "NHS"           "NHS"          
  [5] "GG"            "NHSGGC"        "NHS"           "NHS"          
@@ -611,10 +661,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section><section id="validate-some-chis" class="level2"><h2 class="anchored" data-anchor-id="validate-some-chis">Validate some CHIs</h2>
+<p>CHIs have ten numeric digits, with the first group LTE 31, the second LTE 12 (and potentially lots of checksum stuff at the end). Proper PHS methods package, but for fun…</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="st">"1610791564"</span> <span class="op">|&gt;</span></span>
+<span>  <span class="fu"><a href="https://stringr.tidyverse.org/reference/str_detect.html">str_detect</a></span><span class="op">(</span><span class="st">"\\d{10}"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] TRUE</code></pre>
+</div>
+</div>
 </section><section id="groups" class="level2"><h2 class="anchored" data-anchor-id="groups">Groups</h2>
 <p>So far, our regular expressions have just matched a piece of text, and then selected either that piece of text (as the early examples in this session) or selected an entire word/line containing that match. Regular expression can also work in a more sophisticated way, where we can specify a piece of text to match, and also (independently) specify a piece of text to select. To do that selection, we’ll use the idea of groups. Groups are formulated using round brackets - so anything contained within <code>()</code> will be selected, assuming any of the regex outwith those brackets is matched.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -623,7 +681,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse show">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>try the regex <code>NHS (GG&amp;C)</code>
@@ -633,12 +691,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="src/images/groups_nhs.png" class="img-fluid figure-img"></p>
+<figure class="figure"><p><img src="../skills/src/images/groups_nhs.png" class="img-fluid figure-img"></p>
 <figcaption>Groups example to match GG&amp;C only when it follows NHS</figcaption></figure>
 </div>
 <p>That should select only <code>GG&amp;C</code> when it follows NHS with a space. In other words, <code>NHS (GG&amp;C)</code> is matched, but only the <code>GG&amp;C</code> part is selected. We could tweak that to also pick up the final string in our test pool with a bit of quantification:</p>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="true" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="true" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -647,7 +705,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse show">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse show">
 <div class="callout-body-container callout-body">
 <ul>
 <li>try the regex <code>NHS *(GG&amp;*C)</code>
@@ -657,11 +715,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="quarto-figure quarto-figure-center">
-<figure class="figure"><p><img src="src/images/groups_quant.png" class="img-fluid figure-img"></p>
+<figure class="figure"><p><img src="../skills/src/images/groups_quant.png" class="img-fluid figure-img"></p>
 <figcaption>Adding quantification to match GGC with and without spaces</figcaption></figure>
 </div>
-</section><section id="ack" class="level2"><h2 class="anchored" data-anchor-id="ack">Ack</h2>
-<p>Participants in the earlier regex session for suggestions about parsing/validating numbers</p>
+</section><section id="case-insensitive-matching" class="level2"><h2 class="anchored" data-anchor-id="case-insensitive-matching">Case-insensitive matching</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"AT"</span>, <span class="va">test_words</span>, ignore.case <span class="op">=</span> <span class="cn">T</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/grep.html">grep</a></span><span class="op">(</span><span class="st">"(?i)AT"</span>, <span class="va">test_words</span><span class="op">)</span> <span class="co"># change the regex</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="fu">stringr</span><span class="fu">::</span><span class="fu"><a href="https://stringr.tidyverse.org/reference/str_which.html">str_which</a></span><span class="op">(</span><span class="va">test_words</span>, <span class="st">"(?i)AT"</span><span class="op">)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1 2 3</code></pre>
+</div>
+</div>
+</section><section id="acknowledgements" class="level2"><h2 class="anchored" data-anchor-id="acknowledgements">Acknowledgements</h2>
+<p>Many thanks to participants in early runs of the introductory regular expressions training for making suggestions about parsing/validating numbers, and using groups.</p>
 
 
 </section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
